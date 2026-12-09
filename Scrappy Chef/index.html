@@ -1,0 +1,233 @@
+<CodeBlock language="html" editable>
+  <!doctype html>
+  <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+      <meta
+        name="description"
+        content="Scrappy Chef helps college students find recipes using ingredients they already have."
+      />
+
+      <title>Scrappy Chef</title>
+
+      <link rel="stylesheet" href="styles.css" />
+      <script type="module" src="main.js"></script>
+    </head>
+
+    <body class="ingredients-page">
+      <!-- ===================================== -->
+      <!-- Fridge Login Modal                    -->
+      <!-- ===================================== -->
+
+      <div
+        id="login-modal"
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="login-title"
+        tabindex="-1"
+      >
+        <div class="modal-content">
+          <!-- Main Refrigerator -->
+          <div class="login-fridge">
+            <!-- Refrigerator Door and Login Screen -->
+            <div class="login-fridge-door">
+              <!-- Inside of Refrigerator Door -->
+              <div class="door-inside" aria-hidden="true">
+                <div class="door-pocket">
+                  <span>🥛</span>
+                  <span>Milk</span>
+                </div>
+
+                <div class="door-pocket">
+                  <span>🧃</span>
+                  <span>Juice</span>
+                </div>
+
+                <div class="door-pocket">
+                  <span>🥫</span>
+                  <span>Condiments</span>
+                </div>
+              </div>
+
+              <!-- Close Modal Button -->
+              <button
+                type="button"
+                id="close-modal"
+                class="close-modal"
+                aria-label="Close login window"
+              >
+                ×
+              </button>
+
+              <!-- Scrappy Chef Logo -->
+              <img
+                src="images/Chefhatlogo.png"
+                alt="Scrappy Chef chef hat logo"
+                class="fridge-logo"
+              />
+
+              <!-- Website Title -->
+              <h2 id="login-title">Scrappy Chef</h2>
+
+              <!-- Email Login Form -->
+              <form id="login-form">
+                <label for="email">Email Address</label>
+
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="Enter your email"
+                  autocomplete="email"
+                  maxlength="254"
+                  required
+                />
+
+                <button type="submit" class="btn">Enter Kitchen</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================================== -->
+      <!-- Main Ingredients Page                 -->
+      <!-- ===================================== -->
+
+      <!-- Reopen Login Modal -->
+      <!-- ===================================== -->
+      <!-- Website Header                        -->
+      <!-- ===================================== -->
+
+      <header class="site-header">
+        <a href="index.html" class="brand" aria-label="Scrappy Chef home">
+          <img src="images/Chefhatlogo.png" alt="" class="header-logo" />
+
+          <span class="brand-name">Scrappy Chef</span>
+        </a>
+
+        <button type="button" id="open-login" class="login-button">
+          Login
+        </button>
+      </header>
+      <!-- Ingredients Form -->
+      <form class="ingredients-form" action="#" method="get">
+        <h1 class="page-title">Input Ingredients</h1>
+
+        <!-- Personalized User Greeting -->
+        <p id="user-greeting" aria-live="polite"></p>
+
+        <!-- Ingredient Search Bar -->
+        <div class="search-row">
+          <input
+            type="search"
+            id="ingredient-search"
+            name="ingredients"
+            placeholder="Chicken, rice, spinach..."
+            aria-label="Input ingredients"
+            maxlength="100"
+          />
+
+          <button type="button" class="search-btn" aria-label="Add ingredient">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="10" cy="10" r="6" />
+              <line x1="14.5" y1="14.5" x2="21" y2="21" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Refrigerator and Dietary Restrictions -->
+        <div class="lower-section">
+          <!-- Decorative Refrigerator Illustration -->
+          <div class="fridge-scene" aria-hidden="true">
+            <div class="fridge">
+              <div class="fridge-interior">
+                <div class="shelf"></div>
+                <div class="shelf"></div>
+                <div class="shelf"></div>
+                <div class="shelf"></div>
+              </div>
+
+              <div class="fridge-door">
+                <div class="door-handle"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dietary Restrictions -->
+          <fieldset class="dietary">
+            <legend>Dietary Restrictions</legend>
+
+            <label>
+              <input type="checkbox" name="diet" value="vegan" />
+              Vegan
+            </label>
+
+            <label>
+              <input type="checkbox" name="diet" value="vegetarian" />
+              Vegetarian
+            </label>
+
+            <label>
+              <input type="checkbox" name="diet" value="pescatarian" />
+              Pescatarian
+            </label>
+
+            <label>
+              <input type="checkbox" name="diet" value="gluten-free" />
+              Gluten-free
+            </label>
+
+            <label>
+              <input type="checkbox" name="diet" value="dairy-free" />
+              Dairy-free
+            </label>
+
+            <label>
+              <input type="checkbox" name="diet" value="nut-free" />
+              Nut-free
+            </label>
+
+            <label>
+              <input type="checkbox" name="diet" value="halal" />
+              Halal
+            </label>
+
+            <label>
+              <input type="checkbox" name="diet" value="kosher" />
+              Kosher
+            </label>
+          </fieldset>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn submit-btn">Submit</button>
+      </form>
+      <!-- ===================================== -->
+      <!-- Website Footer                        -->
+      <!-- ===================================== -->
+
+      <footer class="site-footer">
+        <div class="footer-brand">
+          <img
+            src="images/Chefhatlogo.png"
+            alt="Scrappy Chef logo"
+            class="footer-logo"
+          />
+
+          <div class="footer-text">
+            <h2>Scrappy Chef</h2>
+            <p>Good food. Less waste. More savings.</p>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>&copy; 2026 Scrappy Chef. All rights reserved.</p>
+        </div>
+      </footer>
+    </body>
+  </html>
+</CodeBlock>
