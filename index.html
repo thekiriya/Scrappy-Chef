@@ -1,65 +1,376 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Scrappy Chef</title>
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body class="ingredients-page">
- 
+<CodeBlock language="html" editable>
+  <!doctype html>
+  <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <form class="ingredients-form" action="#" method="get">
-    <h1 class="page-title">Input Ingredients</h1>
-<!-- this is the search bar, doesn't work yet, but inputs can be written -->
-    <div class="search-row">
-      <input
-        type="search"
-        id="ingredient-search"
-        name="ingredients"
-        placeholder="Chicken, rice, spinach..."
-        aria-label="Input ingredients"
+      <meta
+        name="description"
+        content="Scrappy Chef helps college students find recipes using ingredients they already have."
+      />
+
+      <title>Scrappy Chef</title>
+
+      <link rel="stylesheet" href="styles.css" />
+          <link rel="stylesheet" href="sidebar.css" />
+      <script type="module" src="modal.js"></script>
+      <script type="module" src="main.js"></script>
+      <script type="module" src="sidebar.js"></script>
+    </head>
+
+    <body class="ingredients-page">
+      <!-- ===================================== -->
+      <!-- Fridge Login Modal                    -->
+      <!-- ===================================== -->
+
+      <div
+        id="login-modal"
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="login-title"
+        tabindex="-1"
       >
-       <!-- this is the search icon, will act as submit button to add current ingredient to dictionary. 
-        doesn't work yet -->
-      <button type="button" class="search-btn" aria-label="Search">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="10" cy="10" r="6" />
-          <line x1="14.5" y1="14.5" x2="21" y2="21" />
-        </svg>
-      </button>
-    </div>
+        <div class="modal-content">
+          <!-- Main Refrigerator -->
+          <div class="login-fridge">
+            <!-- Refrigerator Door and Login Screen -->
+            <div class="login-fridge-door">
+              <!-- Inside of Refrigerator Door -->
+              <div class="door-inside" aria-hidden="true">
+                <div class="door-pocket">
+                  <span>🥛</span>
+                  <span>Milk</span>
+                </div>
 
-    <div class="lower-section">
-      <!-- fridge built using stylescss -->
-      <div class="fridge-scene" aria-label="Open empty fridge">
-        <div class="fridge">
-          <div class="fridge-interior">
-            <div class="shelf"></div>
-            <div class="shelf"></div>
-            <div class="shelf"></div>
-            <div class="shelf"></div>
-          </div>
-          <div class="fridge-door">
-            <div class="door-handle"></div>
+                <div class="door-pocket">
+                  <span>🧃</span>
+                  <span>Juice</span>
+                </div>
+
+                <div class="door-pocket">
+                  <span>🥫</span>
+                  <span>Condiments</span>
+                </div>
+              </div>
+
+              <!-- Close Modal Button -->
+              <button
+                type="button"
+                id="close-modal"
+                class="close-modal"
+                aria-label="Close login window"
+              >
+                ×
+              </button>
+
+              <!-- Scrappy Chef Logo -->
+              <img
+                src="images/Chefhatlogo.png"
+                alt="Scrappy Chef chef hat logo"
+                class="fridge-logo"
+              />
+
+              <!-- Website Title -->
+              <h2 id="login-title">Scrappy Chef</h2>
+
+              <!-- Email Login Form -->
+              <form id="login-form">
+                <label for="email">Email Address</label>
+
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="Enter your email"
+                  autocomplete="email"
+                  maxlength="254"
+                  required
+                />
+
+                <button type="submit" class="btn">Enter Kitchen</button>
+              </form>
+            </div>
           </div>
         </div>
       </div>
-  <!-- holds labels for dietary restrictions -->
-      <fieldset class="dietary">
-        <legend>Dietary Restrictions</legend>
-        <label><input type="checkbox" name="diet" value="vegan"> Vegan</label>
-        <label><input type="checkbox" name="diet" value="vegetarian"> Vegetarian</label>
-        <label><input type="checkbox" name="diet" value="pescatarian"> Pescatarian</label>
-        <label><input type="checkbox" name="diet" value="gluten-free"> Gluten-free</label>
-        <label><input type="checkbox" name="diet" value="dairy-free"> Dairy-free</label>
-        <label><input type="checkbox" name="diet" value="nut-free"> Nut-free</label>
-        <label><input type="checkbox" name="diet" value="halal"> Halal</label>
-        <label><input type="checkbox" name="diet" value="kosher"> Kosher</label>
-      </fieldset>
-    </div>
 
-    <button type="submit" class="btn submit-btn">Submit</button>
-  </form>
-</body>
-</html>
+      <!-- ===================================== -->
+      <!-- Main Ingredients Page                 -->
+      <!-- ===================================== -->
+
+      <!-- Reopen Login Modal -->
+      <!-- ===================================== -->
+      <!-- Website Header                        -->
+      <!-- ===================================== -->
+
+      <header class="site-header">
+        <a href="index.html" class="brand" aria-label="Scrappy Chef home">
+          <img src="images/Chefhatlogo.png" alt="" class="header-logo" />
+
+          <span class="brand-name">Scrappy Chef</span>
+        </a>
+<div class="header-actions">
+        <button type="button" id="open-login" class="login-button">
+          Login
+        </button>
+                  <button
+            type="button"
+            id="sidebar-toggle"
+            class="sidebar-toggle-btn"
+            aria-controls="recipe-sidebar"
+            aria-expanded="false"
+          >
+            Ingredients
+          </button>
+  </div>
+      </header>
+      <!-- Ingredients Form -->
+      <form class="ingredients-form" action="#" method="get">
+        <h1 class="page-title">Input Ingredients</h1>
+
+        <!-- Personalized User Greeting -->
+        <p id="user-greeting" aria-live="polite"></p>
+
+        <!-- Ingredient Search Bar -->
+        <div class="search-row">
+          <input
+            type="search"
+            id="ingredient-search"
+            name="ingredients"
+            placeholder="Chicken, rice, spinach..."
+            aria-label="Input ingredients"
+            maxlength="100"
+          />
+
+          <button type="button" class="search-btn" aria-label="Add ingredient">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="10" cy="10" r="6" />
+              <line x1="14.5" y1="14.5" x2="21" y2="21" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Refrigerator and Dietary Restrictions -->
+        <div class="lower-section">
+          <!-- Decorative Refrigerator Illustration -->
+          <div class="fridge-scene" aria-hidden="true">
+            <div class="fridge">
+              <div class="fridge-interior">
+                <div class="shelf"></div>
+                <div class="shelf"></div>
+                <div class="shelf"></div>
+                <div class="shelf"></div>
+              </div>
+
+              <div class="fridge-door">
+                <div class="door-handle"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dietary Restrictions -->
+          <fieldset class="dietary">
+            <legend>Dietary Restrictions</legend>
+
+            <label>
+              <input type="checkbox" name="diet" value="vegan" />
+              Vegan
+            </label>
+
+            <label>
+              <input type="checkbox" name="diet" value="vegetarian" />
+              Vegetarian
+            </label>
+
+            <label>
+              <input type="checkbox" name="diet" value="pescatarian" />
+              Pescatarian
+            </label>
+
+            <label>
+              <input type="checkbox" name="diet" value="gluten-free" />
+              Gluten-free
+            </label>
+
+            <label>
+              <input type="checkbox" name="diet" value="dairy-free" />
+              Dairy-free
+            </label>
+
+            <label>
+              <input type="checkbox" name="diet" value="nut-free" />
+              Nut-free
+            </label>
+
+            <label>
+              <input type="checkbox" name="diet" value="halal" />
+              Halal
+            </label>
+
+            <label>
+              <input type="checkbox" name="diet" value="kosher" />
+              Kosher
+            </label>
+          </fieldset>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn submit-btn">Submit</button>
+      </form>
+      <!-- ===================================== -->
+      <!-- Website Footer                        -->
+      <!-- ===================================== -->
+
+      <footer class="site-footer">
+        <div class="footer-brand">
+          <img
+            src="images/Chefhatlogo.png"
+            alt="Scrappy Chef logo"
+            class="footer-logo"
+          />
+
+          <div class="footer-text">
+            <h2>Scrappy Chef</h2>
+            <p>Good food. Less waste. More savings.</p>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>&copy; 2026 Scrappy Chef. All rights reserved.</p>
+        </div>
+      </footer>
+     
+      <!--                    RECIPE SIDEBAR                        -->
+      
+
+      <div id="sidebar-overlay" class="sidebar-overlay" hidden></div>
+
+      <aside
+        id="recipe-sidebar"
+        class="sidebar"
+        aria-label="Recipe ingredients"
+        inert
+      >
+        <div class="sidebar-header">
+          <h2>Ingredient Ideas</h2>
+
+          <button
+            type="button"
+            id="sidebar-close"
+            class="sidebar-close"
+            aria-label="Close recipe sidebar"
+          >
+            ×
+          </button>
+        </div>
+
+        <div class="sidebar-search">
+          <input
+            type="search"
+            id="recipe-search"
+            placeholder="Search ingredients..."
+            aria-label="Search ingredients"
+            maxlength="50"
+          />
+        </div>
+
+        <p id="no-results" class="no-results" hidden>
+          No ingredients found.
+        </p>
+
+        <div class="sidebar-body">
+          <section class="recipe-category">
+            <h3 class="category-title">Meats &amp; Poultry</h3>
+            <div class="recipe-list">
+              <button type="button" class="recipe-btn" aria-pressed="false">Chicken</button>
+              <button type="button" class="recipe-btn" aria-pressed="false">Beef</button>
+              <button type="button" class="recipe-btn" aria-pressed="false">Ground Turkey</button>
+              <button type="button" class="recipe-btn" aria-pressed="false">Pork</button>
+              <button type="button" class="recipe-btn" aria-pressed="false">Bacon</button>
+              <button type="button" class="recipe-btn" aria-pressed="false">Sausage</button>
+            </div>
+          </section>
+
+          <section class="recipe-category">
+            <h3 class="category-title">Seafood</h3>
+            <div class="recipe-list">
+              <button type="button" class="recipe-btn" aria-pressed="false">Salmon</button>
+              <button type="button" class="recipe-btn" aria-pressed="false">Shrimp</button>
+              <button type="button" class="recipe-btn" aria-pressed="false">Tuna</button>
+              <button type="button" class="recipe-btn" aria-pressed="false">Tilapia</button>
+              <button type="button" class="recipe-btn" aria-pressed="false">Cod</button>
+            </div>
+          </section>
+
+          <section class="recipe-category">
+            <h3 class="category-title">Dairy &amp; Eggs</h3>
+            <div class="recipe-list">
+              <button type="button" class="recipe-btn" aria-pressed="false">Milk</button>
+              <button type="button" class="recipe-btn" aria-pressed="false">Cheese</button>
+              <button type="button" class="recipe-btn" aria-pressed="false">Butter</button>
+              <button type="button" class="recipe-btn" aria-pressed="false">Eggs</button>
+              <button type="button" class="recipe-btn" aria-pressed="false">Yogurt</button>
+              <button type="button" class="recipe-btn" aria-pressed="false">Cream</button>
+            </div>
+          </section>
+
+          <section class="recipe-category">
+            <h3 class="category-title">Vegetables</h3>
+            <div class="recipe-list">
+              <button type="button" class="recipe-btn" aria-pressed="false">Spinach</button>
+              <button type="button" class="recipe-btn" aria-pressed="false">Onion</button>
+              <button type="button" class="recipe-btn" aria-pressed="false">Garlic</button>
+              <button type="button" class="recipe-btn" aria-pressed="false">Tomato</button>
+              <button type="button" class="recipe-btn" aria-pressed="false">Carrot</button>
+              <button type="button" class="recipe-btn" aria-pressed="false">Broccoli</button>
+              <button type="button" class="recipe-btn" aria-pressed="false">Bell Pepper</button>
+              <button type="button" class="recipe-btn" aria-pressed="false">Mushroom</button>
+              <button type="button" class="recipe-btn" aria-pressed="false">Potato</button>
+            </div>
+          </section>
+
+          <section class="recipe-category">
+            <h3 class="category-title">Fruits</h3>
+            <div class="recipe-list">
+              <button type="button" class="recipe-btn" aria-pressed="false">Apple</button>
+              <button type="button" class="recipe-btn" aria-pressed="false">Banana</button>
+              <button type="button" class="recipe-btn" aria-pressed="false">Lemon</button>
+              <button type="button" class="recipe-btn" aria-pressed="false">Orange</button>
+              <button type="button" class="recipe-btn" aria-pressed="false">Berries</button>
+              <button type="button" class="recipe-btn" aria-pressed="false">Avocado</button>
+            </div>
+          </section>
+
+          <section class="recipe-category">
+            <h3 class="category-title">Pantry Essentials</h3>
+            <div class="recipe-list">
+              <button type="button" class="recipe-btn" aria-pressed="false">Rice</button>
+              <button type="button" class="recipe-btn" aria-pressed="false">Pasta</button>
+              <button type="button" class="recipe-btn" aria-pressed="false">Bread</button>
+              <button type="button" class="recipe-btn" aria-pressed="false">Flour</button>
+              <button type="button" class="recipe-btn" aria-pressed="false">Oats</button>
+              <button type="button" class="recipe-btn" aria-pressed="false">Beans</button>
+              <button type="button" class="recipe-btn" aria-pressed="false">Canned Tomatoes</button>
+              <button type="button" class="recipe-btn" aria-pressed="false">Olive Oil</button>
+            </div>
+          </section>
+
+          <section class="recipe-category">
+            <h3 class="category-title">Sauces &amp; Condiments</h3>
+            <div class="recipe-list">
+              <button type="button" class="recipe-btn" aria-pressed="false">Soy Sauce</button>
+              <button type="button" class="recipe-btn" aria-pressed="false">Ketchup</button>
+              <button type="button" class="recipe-btn" aria-pressed="false">Mayo</button>
+              <button type="button" class="recipe-btn" aria-pressed="false">Hot Sauce</button>
+              <button type="button" class="recipe-btn" aria-pressed="false">Honey</button>
+              <button type="button" class="recipe-btn" aria-pressed="false">Mustard</button>
+              <button type="button" class="recipe-btn" aria-pressed="false">Vinegar</button>
+            </div>
+          </section>
+        </div>
+      </aside>
+    </body>
+  </html>
+</CodeBlock>

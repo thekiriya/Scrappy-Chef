@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scrappy Chef – Recipes</title>
+
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="sidebar.css" />
+    <link rel="stylesheet" href="recipes.css" />
+  </head>
+
+  <body class="recipes-page">
+    <!--resue  header -->
+    <header class="site-header">
+      <a href="index.html" class="brand">
+        <img src="images/Chefhatlogo.png" alt="" class="header-logo" />
+        <span class="brand-name">Scrappy Chef</span>
+      </a>
+
+      <div class="header-actions">
+        <a href="index.html" class="login-button">Back to Ingredients</a>
+      </div>
+    </header>
+
+    <main class="recipes-main">
+      <h1 class="page-title">Recipes for You</h1>
+      <p id="recipes-summary" class="recipes-summary"></p>
+
+      <!-- Loading message (shown while fetching) -->
+      <p id="loading" class="loading-message">Finding recipes…</p>
+
+      <!-- Error message (shown if something goes wrong) -->
+      <p id="error-message" class="error-message" hidden></p>
+
+      <!-- Where the recipe cards will appear -->
+      <div id="recipe-grid" class="recipe-grid"></div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-bottom">
+        <p>&copy; 2026 Scrappy Chef. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script type="module" src="recipes.js"></script>
+  </body>
+</html>
