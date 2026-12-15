@@ -76,3 +76,65 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Recipe Card Actions */
+
+.recipe-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
+}
+
+.recipe-actions .recipe-link {
+  flex: 1;
+  text-align: center;
+}
+
+/* Favorites Heart Button */
+
+.favorite-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background-color: #fff8ee;
+  border: 2px solid #d8c7b5;
+  border-radius: 10px;
+  color: #603311;
+  font-size: 28px;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease,
+    color 0.2s ease;
+}
+
+.favorite-btn:hover {
+  background-color: #ffe6c4;
+  transform: scale(1.05);
+}
+
+.favorite-btn.active {
+  color: #e98a19;
+  border-color: #e98a19;
+  background-color: #fff0d9;
+}
+
+.favorite-btn:focus-visible {
+  outline: 3px solid #603311;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .favorite-btn {
+    transition: none;
+  }
+
+  .favorite-btn:hover {
+    transform: none;
+  }
+}

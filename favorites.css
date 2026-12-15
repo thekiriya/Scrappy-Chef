@@ -1,0 +1,82 @@
+/* Favorites Page */
+
+.favorites-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.favorites-main {
+  flex: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  box-sizing: border-box;
+}
+
+.favorites-description {
+  text-align: center;
+  color: #80552f;
+  margin-bottom: 30px;
+}
+
+/* Favorites Grid */
+
+.favorites-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 24px;
+}
+
+/* Empty Favorites Section */
+
+.empty-favorites {
+  text-align: center;
+  padding: 60px 20px;
+  background-color: #fff8ee;
+  border: 2px dashed #d8c7b5;
+  border-radius: 16px;
+}
+
+.empty-favorites[hidden] {
+  display: none;
+}
+
+.empty-heart {
+  display: block;
+  font-size: 64px;
+  color: #e98a19;
+  margin-bottom: 10px;
+}
+
+.empty-favorites h2 {
+  color: #603311;
+  margin-bottom: 12px;
+}
+
+.empty-favorites p {
+  color: #80552f;
+  margin-bottom: 24px;
+}
+
+.empty-favorites .btn {
+  display: inline-block;
+  text-decoration: none;
+}
+
+/* Mobile Layout */
+
+@media (max-width: 600px) {
+  .favorites-main {
+    padding: 24px 16px;
+  }
+
+  .favorites-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .empty-favorites {
+    padding: 40px 16px;
+  }
+}

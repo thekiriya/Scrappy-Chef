@@ -1022,3 +1022,27 @@ body {
     font-size: 0.85rem;
   }
 }
+
+/* Favorites Navigation Button */
+
+.favorites-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+  background-color: #e98a19;
+  color: #42260e;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background-color 0.2s ease;
+}
+
+.favorites-button:hover {
+  background-color: #f5a33b;
+}
+
+.favorites-button:focus-visible {
+  outline: 3px solid #603311;
+  outline-offset: 3px;
+}

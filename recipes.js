@@ -1,5 +1,5 @@
 // recipe display page
-
+import { isFavorite, toggleFavorite } from "./favorites.js";
 const summaryEl = document.querySelector("#recipes-summary");
 const loadingEl = document.querySelector("#loading");
 const errorEl = document.querySelector("#error-message");
@@ -148,10 +148,49 @@ function renderRecipes(recipes) {
     link.target = "_blank";
     link.rel = "noopener";
     link.className = "btn recipe-link";
-    link.textContent = "View Recipe";
-    card.appendChild(link);
+link.textContent = "View Recipe";
 
-    gridEl.appendChild(card);
+// Container for recipe buttons
+const actions = document.createElement("div");
+actions.className = "recipe-actions";
+
+// Create favorites button
+const favoriteBtn = document.createElement("button");
+favoriteBtn.type = "button";
+favoriteBtn.className = "favorite-btn";
+
+// Update the heart based on saved status
+function updateFavoriteButton(saved) {
+  favoriteBtn.textContent = saved ? "♥" : "♡";
+  favoriteBtn.classList.toggle("active", saved);
+
+  favoriteBtn.setAttribute("aria-pressed", String(saved));
+
+  favoriteBtn.setAttribute(
+    "aria-label",
+    saved ? "Remove from favorites" : "Add to favorites"
+  );
+
+  favoriteBtn.title = saved
+    ? "Remove from favorites"
+    : "Add to favorites";
+}
+
+// Check if the recipe is already saved
+updateFavoriteButton(isFavorite(recipe.id));
+
+// Save or remove recipe when clicked
+favoriteBtn.addEventListener("click", () => {
+  const saved = toggleFavorite(recipe);
+  updateFavoriteButton(saved);
+});
+
+// Add both buttons to the card
+actions.appendChild(link);
+actions.appendChild(favoriteBtn);
+card.appendChild(actions);
+
+gridEl.appendChild(card);
   });
 }
 

@@ -12,8 +12,15 @@
 
       <title>Scrappy Chef</title>
 
+      <link rel="icon" type="image/png" href="./images/Favicon.png?v=7" />
+      <link
+        rel="shortcut icon"
+        type="image/png"
+        href="./images/favicon2.png?v=7"
+      />
+      />
       <link rel="stylesheet" href="styles.css" />
-          <link rel="stylesheet" href="sidebar.css" />
+      <link rel="stylesheet" href="sidebar.css" />
       <script type="module" src="modal.js"></script>
       <script type="module" src="main.js"></script>
       <script type="module" src="sidebar.js"></script>
@@ -111,11 +118,14 @@
 
           <span class="brand-name">Scrappy Chef</span>
         </a>
-<div class="header-actions">
-        <button type="button" id="open-login" class="login-button">
-          Login
-        </button>
-                  <button
+        <div class="header-actions">
+          <button type="button" id="open-login" class="login-button">
+            Login
+          </button>
+
+          <a href="favorites.html" class="favorites-button"> ♡ Favorites </a>
+
+          <button
             type="button"
             id="sidebar-toggle"
             class="sidebar-toggle-btn"
@@ -124,7 +134,7 @@
           >
             Ingredients
           </button>
-  </div>
+        </div>
       </header>
       <!-- Ingredients Form -->
       <form class="ingredients-form" action="#" method="get">
@@ -241,9 +251,8 @@
           <p>&copy; 2026 Scrappy Chef. All rights reserved.</p>
         </div>
       </footer>
-     
+
       <!--                    RECIPE SIDEBAR                        -->
-      
 
       <div id="sidebar-overlay" class="sidebar-overlay" hidden></div>
 
@@ -276,97 +285,189 @@
           />
         </div>
 
-        <p id="no-results" class="no-results" hidden>
-          No ingredients found.
-        </p>
+        <p id="no-results" class="no-results" hidden>No ingredients found.</p>
 
         <div class="sidebar-body">
           <section class="recipe-category">
             <h3 class="category-title">Meats &amp; Poultry</h3>
             <div class="recipe-list">
-              <button type="button" class="recipe-btn" aria-pressed="false">Chicken</button>
-              <button type="button" class="recipe-btn" aria-pressed="false">Beef</button>
-              <button type="button" class="recipe-btn" aria-pressed="false">Ground Turkey</button>
-              <button type="button" class="recipe-btn" aria-pressed="false">Pork</button>
-              <button type="button" class="recipe-btn" aria-pressed="false">Bacon</button>
-              <button type="button" class="recipe-btn" aria-pressed="false">Sausage</button>
+              <button type="button" class="recipe-btn" aria-pressed="false">
+                Chicken
+              </button>
+              <button type="button" class="recipe-btn" aria-pressed="false">
+                Beef
+              </button>
+              <button type="button" class="recipe-btn" aria-pressed="false">
+                Ground Turkey
+              </button>
+              <button type="button" class="recipe-btn" aria-pressed="false">
+                Pork
+              </button>
+              <button type="button" class="recipe-btn" aria-pressed="false">
+                Bacon
+              </button>
+              <button type="button" class="recipe-btn" aria-pressed="false">
+                Sausage
+              </button>
             </div>
           </section>
 
           <section class="recipe-category">
             <h3 class="category-title">Seafood</h3>
             <div class="recipe-list">
-              <button type="button" class="recipe-btn" aria-pressed="false">Salmon</button>
-              <button type="button" class="recipe-btn" aria-pressed="false">Shrimp</button>
-              <button type="button" class="recipe-btn" aria-pressed="false">Tuna</button>
-              <button type="button" class="recipe-btn" aria-pressed="false">Tilapia</button>
-              <button type="button" class="recipe-btn" aria-pressed="false">Cod</button>
+              <button type="button" class="recipe-btn" aria-pressed="false">
+                Salmon
+              </button>
+              <button type="button" class="recipe-btn" aria-pressed="false">
+                Shrimp
+              </button>
+              <button type="button" class="recipe-btn" aria-pressed="false">
+                Tuna
+              </button>
+              <button type="button" class="recipe-btn" aria-pressed="false">
+                Tilapia
+              </button>
+              <button type="button" class="recipe-btn" aria-pressed="false">
+                Cod
+              </button>
             </div>
           </section>
 
           <section class="recipe-category">
             <h3 class="category-title">Dairy &amp; Eggs</h3>
             <div class="recipe-list">
-              <button type="button" class="recipe-btn" aria-pressed="false">Milk</button>
-              <button type="button" class="recipe-btn" aria-pressed="false">Cheese</button>
-              <button type="button" class="recipe-btn" aria-pressed="false">Butter</button>
-              <button type="button" class="recipe-btn" aria-pressed="false">Eggs</button>
-              <button type="button" class="recipe-btn" aria-pressed="false">Yogurt</button>
-              <button type="button" class="recipe-btn" aria-pressed="false">Cream</button>
+              <button type="button" class="recipe-btn" aria-pressed="false">
+                Milk
+              </button>
+              <button type="button" class="recipe-btn" aria-pressed="false">
+                Cheese
+              </button>
+              <button type="button" class="recipe-btn" aria-pressed="false">
+                Butter
+              </button>
+              <button type="button" class="recipe-btn" aria-pressed="false">
+                Eggs
+              </button>
+              <button type="button" class="recipe-btn" aria-pressed="false">
+                Yogurt
+              </button>
+              <button type="button" class="recipe-btn" aria-pressed="false">
+                Cream
+              </button>
             </div>
           </section>
 
           <section class="recipe-category">
             <h3 class="category-title">Vegetables</h3>
             <div class="recipe-list">
-              <button type="button" class="recipe-btn" aria-pressed="false">Spinach</button>
-              <button type="button" class="recipe-btn" aria-pressed="false">Onion</button>
-              <button type="button" class="recipe-btn" aria-pressed="false">Garlic</button>
-              <button type="button" class="recipe-btn" aria-pressed="false">Tomato</button>
-              <button type="button" class="recipe-btn" aria-pressed="false">Carrot</button>
-              <button type="button" class="recipe-btn" aria-pressed="false">Broccoli</button>
-              <button type="button" class="recipe-btn" aria-pressed="false">Bell Pepper</button>
-              <button type="button" class="recipe-btn" aria-pressed="false">Mushroom</button>
-              <button type="button" class="recipe-btn" aria-pressed="false">Potato</button>
+              <button type="button" class="recipe-btn" aria-pressed="false">
+                Spinach
+              </button>
+              <button type="button" class="recipe-btn" aria-pressed="false">
+                Onion
+              </button>
+              <button type="button" class="recipe-btn" aria-pressed="false">
+                Garlic
+              </button>
+              <button type="button" class="recipe-btn" aria-pressed="false">
+                Tomato
+              </button>
+              <button type="button" class="recipe-btn" aria-pressed="false">
+                Carrot
+              </button>
+              <button type="button" class="recipe-btn" aria-pressed="false">
+                Broccoli
+              </button>
+              <button type="button" class="recipe-btn" aria-pressed="false">
+                Bell Pepper
+              </button>
+              <button type="button" class="recipe-btn" aria-pressed="false">
+                Mushroom
+              </button>
+              <button type="button" class="recipe-btn" aria-pressed="false">
+                Potato
+              </button>
             </div>
           </section>
 
           <section class="recipe-category">
             <h3 class="category-title">Fruits</h3>
             <div class="recipe-list">
-              <button type="button" class="recipe-btn" aria-pressed="false">Apple</button>
-              <button type="button" class="recipe-btn" aria-pressed="false">Banana</button>
-              <button type="button" class="recipe-btn" aria-pressed="false">Lemon</button>
-              <button type="button" class="recipe-btn" aria-pressed="false">Orange</button>
-              <button type="button" class="recipe-btn" aria-pressed="false">Berries</button>
-              <button type="button" class="recipe-btn" aria-pressed="false">Avocado</button>
+              <button type="button" class="recipe-btn" aria-pressed="false">
+                Apple
+              </button>
+              <button type="button" class="recipe-btn" aria-pressed="false">
+                Banana
+              </button>
+              <button type="button" class="recipe-btn" aria-pressed="false">
+                Lemon
+              </button>
+              <button type="button" class="recipe-btn" aria-pressed="false">
+                Orange
+              </button>
+              <button type="button" class="recipe-btn" aria-pressed="false">
+                Berries
+              </button>
+              <button type="button" class="recipe-btn" aria-pressed="false">
+                Avocado
+              </button>
             </div>
           </section>
 
           <section class="recipe-category">
             <h3 class="category-title">Pantry Essentials</h3>
             <div class="recipe-list">
-              <button type="button" class="recipe-btn" aria-pressed="false">Rice</button>
-              <button type="button" class="recipe-btn" aria-pressed="false">Pasta</button>
-              <button type="button" class="recipe-btn" aria-pressed="false">Bread</button>
-              <button type="button" class="recipe-btn" aria-pressed="false">Flour</button>
-              <button type="button" class="recipe-btn" aria-pressed="false">Oats</button>
-              <button type="button" class="recipe-btn" aria-pressed="false">Beans</button>
-              <button type="button" class="recipe-btn" aria-pressed="false">Canned Tomatoes</button>
-              <button type="button" class="recipe-btn" aria-pressed="false">Olive Oil</button>
+              <button type="button" class="recipe-btn" aria-pressed="false">
+                Rice
+              </button>
+              <button type="button" class="recipe-btn" aria-pressed="false">
+                Pasta
+              </button>
+              <button type="button" class="recipe-btn" aria-pressed="false">
+                Bread
+              </button>
+              <button type="button" class="recipe-btn" aria-pressed="false">
+                Flour
+              </button>
+              <button type="button" class="recipe-btn" aria-pressed="false">
+                Oats
+              </button>
+              <button type="button" class="recipe-btn" aria-pressed="false">
+                Beans
+              </button>
+              <button type="button" class="recipe-btn" aria-pressed="false">
+                Canned Tomatoes
+              </button>
+              <button type="button" class="recipe-btn" aria-pressed="false">
+                Olive Oil
+              </button>
             </div>
           </section>
 
           <section class="recipe-category">
             <h3 class="category-title">Sauces &amp; Condiments</h3>
             <div class="recipe-list">
-              <button type="button" class="recipe-btn" aria-pressed="false">Soy Sauce</button>
-              <button type="button" class="recipe-btn" aria-pressed="false">Ketchup</button>
-              <button type="button" class="recipe-btn" aria-pressed="false">Mayo</button>
-              <button type="button" class="recipe-btn" aria-pressed="false">Hot Sauce</button>
-              <button type="button" class="recipe-btn" aria-pressed="false">Honey</button>
-              <button type="button" class="recipe-btn" aria-pressed="false">Mustard</button>
-              <button type="button" class="recipe-btn" aria-pressed="false">Vinegar</button>
+              <button type="button" class="recipe-btn" aria-pressed="false">
+                Soy Sauce
+              </button>
+              <button type="button" class="recipe-btn" aria-pressed="false">
+                Ketchup
+              </button>
+              <button type="button" class="recipe-btn" aria-pressed="false">
+                Mayo
+              </button>
+              <button type="button" class="recipe-btn" aria-pressed="false">
+                Hot Sauce
+              </button>
+              <button type="button" class="recipe-btn" aria-pressed="false">
+                Honey
+              </button>
+              <button type="button" class="recipe-btn" aria-pressed="false">
+                Mustard
+              </button>
+              <button type="button" class="recipe-btn" aria-pressed="false">
+                Vinegar
+              </button>
             </div>
           </section>
         </div>
