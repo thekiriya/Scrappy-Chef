@@ -82,9 +82,15 @@
             <h2 id="login-title">Scrappy Chef</h2>
 
             <!-- Login Form (Google OAuth) -->
-            <form id="login-form" novalidate>
-              <button type="submit" class="btn">Enter Kitchen</button>
-            </form>
+<form id="login-form" novalidate>
+  <label for="email">Email Address</label>
+  <input type="email" id="email" name="email" placeholder="Enter your email" autocomplete="email" maxlength="254" />
+  <button type="submit" class="btn">Enter Kitchen</button>
+</form>
+
+<button type="button" id="continue-guest" class="guest-btn">
+  Continue as Guest
+</button>
           </div>
         </div>
       </div>

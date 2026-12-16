@@ -25,7 +25,7 @@ console.log("Scrappy Chef JavaScript connected!");
 const loginModal = document.querySelector("#login-modal");
 const openModalButton = document.querySelector("#open-login");
 const closeModalButton = document.querySelector("#close-modal");
-
+const guestButton = document.querySelector("#continue-guest");
 const loginForm = document.querySelector("#login-form");
 const loginSubmitButton = loginForm.querySelector('button[type="submit"]');
 
@@ -40,8 +40,9 @@ const loginContent = [
   document.querySelector(".fridge-logo"),
   document.querySelector("#login-title"),
   loginForm,
-  closeModalButton
-];
+  closeModalButton,
+  guestButton
+].filter(Boolean);
 
 /* =========================================
    GREETING
@@ -49,6 +50,8 @@ const loginContent = [
 
 if (currentUser && userGreeting) {
   userGreeting.textContent = `Welcome back, ${currentUser.email}!`;
+} else if (userGreeting) {
+  userGreeting.textContent = "Welcome, guest!";
 }
 
 /* =========================================
@@ -156,6 +159,9 @@ function closeModal() {
 ========================================= */
 
 closeModalButton.addEventListener("click", closeModal);
+guestButton?.addEventListener("click", () => {
+  closeModal();
+});
 openModalButton.addEventListener("click", openModal);
 
 /* =========================================
