@@ -1,5 +1,4 @@
-import { oauthLogin, handleAuthCallback, getUser } from "@netlify/identity";
-
+import { oauthLogin, handleAuthCallback, getUser } from "https://esm.sh/@netlify/identity@2.0.1";
 // Process OAuth redirect, email confirmation, etc.
 // MUST run on page load.
 const authResult = await handleAuthCallback();
