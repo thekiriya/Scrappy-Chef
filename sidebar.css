@@ -279,3 +279,14 @@
     transform: translateX(-170px);
   }
 }
+
+/* Shift submit button left while sidebar is open */
+@media (min-width: 601px) {
+  .submit-btn {
+    transition: right 0.3s ease;
+  }
+
+  body.sidebar-open .submit-btn {
+    right: 364px; /* 24px gap + 340px sidebar width */
+  }
+}

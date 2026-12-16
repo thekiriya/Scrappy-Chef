@@ -405,7 +405,7 @@ body {
 .submit-btn {
   position: fixed;
   bottom: 24px;
-  right: 24px;
+  right: 205px;   /* was 24px — clears the badge on the right */
   box-shadow: var(--shadow);
 }
 
