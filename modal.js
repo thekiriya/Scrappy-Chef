@@ -1,3 +1,17 @@
+import { oauthLogin, handleAuthCallback, getUser } from "@netlify/identity";
+
+// Process OAuth redirect, email confirmation, etc.
+// MUST run on page load.
+const authResult = await handleAuthCallback();
+
+if (authResult) {
+  console.log("Auth callback processed:", authResult.type, authResult.user?.email);
+}
+
+const currentUser = await getUser();
+if (currentUser) {
+  console.log("Logged in as:", currentUser.email);
+}
 
 /* =========================================
    SCRAPPY CHEF - LOGIN MODAL
@@ -14,7 +28,7 @@ const openModalButton = document.querySelector("#open-login");
 const closeModalButton = document.querySelector("#close-modal");
 
 const loginForm = document.querySelector("#login-form");
-const emailInput = document.querySelector("#email");
+const loginSubmitButton = loginForm.querySelector('button[type="submit"]');
 
 const ingredientsForm = document.querySelector(".ingredients-form");
 const userGreeting = document.querySelector("#user-greeting");
@@ -31,15 +45,11 @@ const loginContent = [
 ];
 
 /* =========================================
-   LOCAL STORAGE
+   GREETING
 ========================================= */
 
-// Retrieve previously saved email
-const savedEmail = localStorage.getItem("scrappyChefEmail");
-
-// Display a greeting for returning users
-if (savedEmail && userGreeting) {
-  userGreeting.textContent = "Welcome back to Scrappy Chef!";
+if (currentUser && userGreeting) {
+  userGreeting.textContent = `Welcome back, ${currentUser.email}!`;
 }
 
 /* =========================================
@@ -66,29 +76,18 @@ function showLoginContent() {
 ========================================= */
 
 function openModal() {
-  // Reset refrigerator animation
   fridgeDoor.classList.remove("opening");
   loginModal.classList.remove("leaving");
-
-  // Restore login content
   showLoginContent();
-
-  // Reset modal state
   isClosing = false;
-
-  // Enable buttons
   closeModalButton.disabled = false;
-  emailInput.disabled = false;
-
-  // Show modal
   loginModal.hidden = false;
 
-  // Prevent interaction with the background
   ingredientsForm.inert = true;
   openModalButton.inert = true;
 
-  // Move keyboard focus to email input
-  emailInput.focus();
+  // Focus the primary action
+  loginSubmitButton?.focus();
 }
 
 /* =========================================
@@ -96,27 +95,20 @@ function openModal() {
 ========================================= */
 
 function closeModal() {
-  // Prevent multiple clicks
   if (isClosing || loginModal.hidden) {
     return;
   }
 
   isClosing = true;
-
-  // Disable controls during animation
   closeModalButton.disabled = true;
-  emailInput.disabled = true;
 
-  // Hide login content from the refrigerator door
   loginContent.forEach((element) => {
     element.style.opacity = "0";
     element.style.pointerEvents = "none";
   });
 
-  // Start refrigerator door animation
   fridgeDoor.classList.add("opening");
 
-  // Wait for the main door animation to finish
   function handleDoorAnimation(event) {
     if (
       event.target !== fridgeDoor ||
@@ -125,15 +117,9 @@ function closeModal() {
       return;
     }
 
-    fridgeDoor.removeEventListener(
-      "animationend",
-      handleDoorAnimation
-    );
-
-    // Fade away the modal
+    fridgeDoor.removeEventListener("animationend", handleDoorAnimation);
     loginModal.classList.add("leaving");
 
-    // Wait for modal fade animation
     function handleModalAnimation(event) {
       if (
         event.target !== loginModal ||
@@ -142,58 +128,35 @@ function closeModal() {
         return;
       }
 
-      loginModal.removeEventListener(
-        "animationend",
-        handleModalAnimation
-      );
+      loginModal.removeEventListener("animationend", handleModalAnimation);
 
-      // Hide modal
       loginModal.hidden = true;
-
-      // Restore background interaction
       ingredientsForm.inert = false;
       openModalButton.inert = false;
 
-      // Reset animations
       fridgeDoor.classList.remove("opening");
       loginModal.classList.remove("leaving");
-
-      // Reset login content
       showLoginContent();
 
-      // Re-enable controls
       closeModalButton.disabled = false;
-      emailInput.disabled = false;
-
-      // Allow modal to open again
       isClosing = false;
 
-      // Return keyboard focus to Login button
-  const focusTarget =
-  document.querySelector(".dropdown-toggle") || openModalButton;
-focusTarget?.focus();
+      const focusTarget =
+        document.querySelector(".dropdown-toggle") || openModalButton;
+      focusTarget?.focus();
     }
 
-    loginModal.addEventListener(
-      "animationend",
-      handleModalAnimation
-    );
+    loginModal.addEventListener("animationend", handleModalAnimation);
   }
 
-  fridgeDoor.addEventListener(
-    "animationend",
-    handleDoorAnimation
-  );
+  fridgeDoor.addEventListener("animationend", handleDoorAnimation);
 }
 
 /* =========================================
    BUTTON EVENT LISTENERS
 ========================================= */
 
-// Close modal using X
 closeModalButton.addEventListener("click", closeModal);
-
-// Reopen modal using Login button
 openModalButton.addEventListener("click", openModal);
 
 /* =========================================
@@ -230,81 +193,50 @@ loginModal.addEventListener("keydown", (event) => {
   }
 
   const focusableElements = loginModal.querySelectorAll(
-    'button:not([disabled]), input:not([disabled])'
+    'button:not([disabled]), input:not([disabled]), a[href]'
   );
 
   const firstElement = focusableElements[0];
-  const lastElement =
-    focusableElements[focusableElements.length - 1];
+  const lastElement = focusableElements[focusableElements.length - 1];
 
   if (!firstElement || !lastElement) {
     return;
   }
 
-  // Shift + Tab from first element
-  if (
-    event.shiftKey &&
-    document.activeElement === firstElement
-  ) {
+  if (event.shiftKey && document.activeElement === firstElement) {
     event.preventDefault();
     lastElement.focus();
-  }
-
-  // Tab from last element
-  else if (
-    !event.shiftKey &&
-    document.activeElement === lastElement
-  ) {
+  } else if (!event.shiftKey && document.activeElement === lastElement) {
     event.preventDefault();
     firstElement.focus();
   }
 });
 
 /* =========================================
-   EMAIL FORM SUBMISSION
+   GOOGLE OAUTH LOGIN
 ========================================= */
 
 loginForm.addEventListener("submit", (event) => {
   event.preventDefault();
 
-  // Get email address
-  const email = emailInput.value.trim();
-
-  // Validate email
-  if (!email || !emailInput.validity.valid) {
-    emailInput.reportValidity();
-    return;
-  }
-
-  // Save email address
-  localStorage.setItem("scrappyChefEmail", email);
-
-  // Update greeting
-  if (userGreeting) {
-    userGreeting.textContent = "Welcome back to Scrappy Chef!";
-  }
-
-  // Clear login form
-  loginForm.reset();
-
-  // Open refrigerator
-  closeModal();
+  // Redirect to Google for authentication.
+  // The browser navigates away — nothing after this line runs.
+  oauthLogin("google");
 });
 
-
-// this boosts ux experience by not making the modal pop up each time the home page loads
-
+/* =========================================
+   FIRST-VISIT MODAL
+========================================= */
 
 const isHomePage = document.body.dataset.page === "home";
 const hasVisited = localStorage.getItem("scrappyChefVisited");
 const wantsLogin = window.location.hash === "#login";
 
 if (wantsLogin) {
-  // Remove #login from URL so refresh doesn't reopen the modal
   history.replaceState(null, "", window.location.pathname);
   localStorage.setItem("scrappyChefVisited", "true");
   openModal();
-} else if (isHomePage && !hasVisited) {
+} else if (isHomePage && !hasVisited && !currentUser) {
   localStorage.setItem("scrappyChefVisited", "true");
   openModal();
 }
