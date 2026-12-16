@@ -359,15 +359,36 @@ body {
   padding: 0 8px;
   font-size: 1.15rem;
   font-weight: bold;
-  color: var(--black);
+  color:black; 
 }
 
 .dietary label {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
+  padding: 6px 10px;
+  margin: 0 -10px;
+  border-radius: 6px;
   font-size: 1rem;
+  color: #c65e00;
+  font-weight: 500;
   cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.dietary label:hover {
+  background-color: var(--bg);
+}
+
+.dietary label:focus-within {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+}
+
+/* Checked state — uses :has() to style the label when the box is checked */
+.dietary label:has(input:checked) {
+  color: var(--orange-dark);
+  font-weight: bold;
 }
 
 .dietary input[type="checkbox"] {
@@ -1045,4 +1066,110 @@ body {
 .favorites-button:focus-visible {
   outline: 3px solid #603311;
   outline-offset: 3px;
+}
+
+/* =========================================
+   HEADER DROPDOWN
+========================================= */
+
+.header-dropdown {
+  position: relative;
+}
+
+.dropdown-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 18px;
+  background-color: var(--white);
+  color: var(--black);
+  border: 2px solid var(--black);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.dropdown-toggle:hover {
+  background-color: var(--orange);
+}
+
+.dropdown-toggle:focus-visible {
+  outline: 3px solid var(--black);
+  outline-offset: 3px;
+}
+
+.dropdown-toggle svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.2s ease;
+}
+
+.dropdown-toggle[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 200px;
+  padding: 8px;
+  background-color: var(--white);
+  border: 2px solid var(--black);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 50;
+}
+
+.dropdown-menu[hidden] {
+  display: none;
+}
+
+.dropdown-item {
+  display: block;
+  width: 100%;
+  padding: 10px 14px;
+  background-color: transparent;
+  color: var(--black);
+  border: none;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: bold;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.dropdown-item:hover {
+  background-color: var(--orange);
+}
+
+.dropdown-item:focus-visible {
+  outline: 3px solid var(--black);
+  outline-offset: 2px;
+}
+
+.dropdown-item[aria-current="page"] {
+  background-color: var(--bg);
+  color: var(--orange-dark);
+}
+
+/* Hide the current page's item */
+
+body[data-page="home"] .dropdown-home,
+body[data-page="favorites"] .dropdown-favorites {
+  display: none;
 }

@@ -17,7 +17,6 @@ const loginForm = document.querySelector("#login-form");
 const emailInput = document.querySelector("#email");
 
 const ingredientsForm = document.querySelector(".ingredients-form");
-const ingredientSearch = document.querySelector("#ingredient-search");
 const userGreeting = document.querySelector("#user-greeting");
 
 const fridgeDoor = document.querySelector(".login-fridge-door");
@@ -170,7 +169,9 @@ function closeModal() {
       isClosing = false;
 
       // Return keyboard focus to Login button
-      openModalButton.focus();
+  const focusTarget =
+  document.querySelector(".dropdown-toggle") || openModalButton;
+focusTarget?.focus();
     }
 
     loginModal.addEventListener(
@@ -290,9 +291,20 @@ loginForm.addEventListener("submit", (event) => {
   closeModal();
 });
 
-/* =========================================
-   INITIAL PAGE LOAD
-========================================= */
 
-// Automatically display login modal
-openModal();
+// this boosts ux experience by not making the modal pop up each time the home page loads
+
+
+const isHomePage = document.body.dataset.page === "home";
+const hasVisited = localStorage.getItem("scrappyChefVisited");
+const wantsLogin = window.location.hash === "#login";
+
+if (wantsLogin) {
+  // Remove #login from URL so refresh doesn't reopen the modal
+  history.replaceState(null, "", window.location.pathname);
+  localStorage.setItem("scrappyChefVisited", "true");
+  openModal();
+} else if (isHomePage && !hasVisited) {
+  localStorage.setItem("scrappyChefVisited", "true");
+  openModal();
+}

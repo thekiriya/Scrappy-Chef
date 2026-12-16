@@ -5,7 +5,7 @@
 const sidebar = document.querySelector("#recipe-sidebar");
 const toggleBtn = document.querySelector("#sidebar-toggle");
 const closeBtn = document.querySelector("#sidebar-close");
-const overlay = document.querySelector("#sidebar-overlay");
+
 const searchInput = document.querySelector("#recipe-search");
 const noResults = document.querySelector("#no-results");
 const recipeButtons = document.querySelectorAll(".recipe-btn");
@@ -15,20 +15,23 @@ const categories = document.querySelectorAll(".recipe-category");
 
 function openSidebar() {
   sidebar.classList.add("is-open");
-  sidebar.inert = false;              // allow clicks + keyboard inside
-  overlay.hidden = false;
+  document.body.classList.add("sidebar-open");
+  sidebar.inert = false;
   toggleBtn.setAttribute("aria-expanded", "true");
-  document.body.classList.add("sidebar-open");  // lock page scroll
-  searchInput.focus();
+
+  // Don't steal focus if the login modal is open (first-visit overlap)
+  const loginModal = document.querySelector("#login-modal");
+  if (!loginModal || loginModal.hidden) {
+    searchInput.focus();
+  }
 }
 
 function closeSidebar() {
   sidebar.classList.remove("is-open");
-  sidebar.inert = true;               // block clicks + keyboard inside
-  overlay.hidden = true;
-  toggleBtn.setAttribute("aria-expanded", "false");
   document.body.classList.remove("sidebar-open");
-  toggleBtn.focus();                  // return focus where it came from
+  sidebar.inert = true;
+  toggleBtn.setAttribute("aria-expanded", "false");
+  toggleBtn.focus();
 }
 
 toggleBtn.addEventListener("click", () => {
@@ -42,7 +45,7 @@ toggleBtn.addEventListener("click", () => {
 closeBtn.addEventListener("click", closeSidebar);
 
 // Click the dark overlay to close
-overlay.addEventListener("click", closeSidebar);
+
 
 // Press Escape to close
 document.addEventListener("keydown", (event) => {
@@ -114,3 +117,14 @@ submitBtn.addEventListener("click", (event) => {
   //redirects to recipes page
   window.location.href = "recipes.html";
 });
+
+
+//opens sidebar upon first visit
+
+const hasVisitedSidebar = localStorage.getItem("scrappyChefSidebarVisited");
+
+if (!hasVisitedSidebar) {
+  localStorage.setItem("scrappyChefSidebarVisited", "true");
+  openSidebar();
+}
+

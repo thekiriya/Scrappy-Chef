@@ -78,10 +78,16 @@ async function loadRecipes() {
   errorEl.hidden = true;
   gridEl.innerHTML = "";
 
-  try {
-    const response = await fetch(
-      `http://localhost:3000/api/recipes?${params.toString()}`
-    );
+ try {
+    const API_URL =
+      window.location.hostname === "localhost" ||
+      window.location.hostname === "127.0.0.1" ||
+      window.location.protocol === "file:"
+        ? "http://localhost:3000/api/recipes"
+        : "/.netlify/functions/recipes";
+
+    const response = await fetch(`${API_URL}?${params.toString()}`);
+  
 
     if (!response.ok) {
       const errData = await response.json().catch(() => ({}));

@@ -9,16 +9,28 @@
 }
 
 .sidebar-toggle-btn {
-  padding: 10px 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
   background-color: var(--white);
   color: var(--black);
   border: 2px solid var(--black);
   border-radius: 8px;
-  font-family: inherit;
-  font-size: 1rem;
-  font-weight: bold;
   cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.sidebar-toggle-btn svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .sidebar-toggle-btn:hover {
@@ -33,12 +45,6 @@
 
 
 
-.sidebar-overlay {
-  position: fixed;
-  inset: 0;
-  background-color: rgba(33, 26, 22, 0.65);
-  z-index: 900;
-}
 
 /* ---------- The sidebar panel ---------- */
 
@@ -54,7 +60,7 @@
   background-color: var(--white);
   border-left: 3px solid var(--orange);
   box-shadow: -8px 0 20px rgba(33, 26, 22, 0.2);
-  z-index: 1000;
+  z-index: 900;
 
   /* slide off-screen by default */
   transform: translateX(100%);
@@ -66,17 +72,13 @@
   transform: translateX(0);
 }
 
-/* stop the page behind from scrolling while open */
-body.sidebar-open {
-  overflow: hidden;
-}
 
 /* --- Sidebar header -- */
 
 .sidebar-header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 14px;
   padding: 14px 20px;
   background-color: var(--orange);
   border-bottom: 3px solid var(--black);
@@ -85,28 +87,38 @@ body.sidebar-open {
 .sidebar-header h2 {
   font-size: 1.4rem;
   color: var(--black);
+  padding-left: 70px; 
 }
 
 .sidebar-close {
-  width: 35px;
-  height: 35px;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  background-color: var(--black);
-  color: var(--white);
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  flex-shrink: 0;
+  background-color: var(--white);
+  color: var(--black);
   border: 2px solid var(--black);
-  border-radius: 50%;
-  font-size: 1.6rem;
-  line-height: 1;
+  border-radius: 8px;
   cursor: pointer;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.sidebar-close svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .sidebar-close:hover {
-  background-color: var(--orange-dark);
-  border-color: var(--orange-dark);
-  color: var(--black);
+  background-color: var(--black);
+  color: var(--white);
 }
 
 .sidebar-close:focus-visible {
@@ -213,7 +225,6 @@ body.sidebar-open {
 }
 
 /* ---------- Mobile ---------- */
-
 @media (max-width: 600px) {
   .sidebar {
     width: 100%;
@@ -225,8 +236,8 @@ body.sidebar-open {
   }
 
   .sidebar-toggle-btn {
-    padding: 8px 16px;
-    font-size: 0.9rem;
+    width: 40px;
+    height: 40px;
   }
 }
 
@@ -237,5 +248,34 @@ body.sidebar-open {
   .recipe-btn,
   .sidebar-toggle-btn {
     transition: none;
+  }
+}
+
+/* shifts submit button to left */
+
+@media (min-width: 601px) {
+  .header-dropdown {
+    transition: transform 0.3s ease;
+  }
+
+  body.sidebar-open .header-dropdown {
+    transform: translateX(-340px);
+  }
+}
+
+/* 
+   shifts main homepage content to left when sidebar is open*/
+
+@media (min-width: 601px) {
+  .page-title,
+  #user-greeting,
+  .lower-section {
+    transition: transform 0.3s ease;
+  }
+
+  body.sidebar-open .page-title,
+  body.sidebar-open #user-greeting,
+  body.sidebar-open .lower-section {
+    transform: translateX(-170px);
   }
 }
