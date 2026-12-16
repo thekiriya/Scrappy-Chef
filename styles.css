@@ -1201,3 +1201,170 @@ body[data-page="favorites"] .dropdown-favorites {
   outline-offset: 3px;
   border-radius: 4px;
 }
+
+
+
+/* =========================================
+   FRUITS ON THE FRIDGE SHELVES
+========================================= */
+
+.shelf-unit {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.shelf-fruits {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  gap: 4px;
+  padding: 0 6px 2px;
+  min-height: 22px;
+}
+
+.fruit {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+}
+
+/* ----- Apple ----- */
+.fruit-apple {
+  width: 20px;
+  height: 19px;
+  border-radius: 50% 50% 45% 45% / 55% 55% 45% 45%;
+  background: radial-gradient(circle at 35% 30%, #ff7261, #c62828 80%);
+  box-shadow:
+    inset -3px -3px 4px rgba(0, 0, 0, 0.15),
+    inset 2px 2px 3px rgba(255, 255, 255, 0.35);
+}
+
+.fruit-apple::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 2px;
+  height: 6px;
+  background: #6b4226;
+  border-radius: 1px;
+  transform: translateX(-50%) rotate(8deg);
+}
+
+.fruit-apple::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 55%;
+  width: 7px;
+  height: 4px;
+  background: #4caf50;
+  border-radius: 0 100% 0 100%;
+  transform: rotate(-25deg);
+}
+
+/* ----- Orange ----- */
+.fruit-orange {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffb74d, #ef6c00 80%);
+  box-shadow:
+    inset -3px -3px 4px rgba(0, 0, 0, 0.15),
+    inset 2px 2px 3px rgba(255, 255, 255, 0.35);
+}
+
+.fruit-orange::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: 50%;
+  width: 2px;
+  height: 3px;
+  background: #6d4c41;
+  border-radius: 1px;
+  transform: translateX(-50%);
+}
+
+/* ----- Lemon ----- */
+.fruit-lemon {
+  width: 20px;
+  height: 14px;
+  border-radius: 50% / 70%;
+  background: radial-gradient(circle at 40% 35%, #fff59d, #f9a825 85%);
+  box-shadow:
+    inset -3px -3px 4px rgba(140, 100, 0, 0.25),
+    inset 2px 2px 3px rgba(255, 255, 255, 0.55);
+}
+
+/* ----- Lime ----- */
+.fruit-lime {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #aed581, #558b2f 80%);
+  box-shadow:
+    inset -2px -2px 3px rgba(0, 0, 0, 0.18),
+    inset 2px 2px 3px rgba(255, 255, 255, 0.4);
+}
+
+/* ----- Peach ----- */
+.fruit-peach {
+  width: 18px;
+  height: 18px;
+  border-radius: 50% 50% 50% 50% / 55% 55% 45% 45%;
+  background: radial-gradient(circle at 35% 30%, #ffb39a, #d84315 85%);
+  box-shadow:
+    inset -3px -3px 4px rgba(0, 0, 0, 0.15),
+    inset 2px 2px 3px rgba(255, 255, 255, 0.35);
+}
+
+.fruit-peach::after {
+  content: "";
+  position: absolute;
+  top: 20%;
+  left: 50%;
+  width: 1.5px;
+  height: 55%;
+  background: rgba(120, 40, 20, 0.35);
+  border-radius: 1px;
+  transform: translateX(-50%);
+}
+
+/* ----- Strawberry ----- */
+.fruit-strawberry {
+  width: 15px;
+  height: 17px;
+  border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+  background: radial-gradient(circle at 35% 30%, #ff5252, #c62828 80%);
+  box-shadow:
+    inset -2px -2px 3px rgba(0, 0, 0, 0.18),
+    inset 2px 2px 3px rgba(255, 255, 255, 0.3);
+  margin-bottom: 2px;
+}
+
+.fruit-strawberry::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  width: 11px;
+  height: 6px;
+  background: #4caf50;
+  border-radius: 50% 50% 50% 50% / 100% 100% 0 0;
+  transform: translateX(-50%);
+}
+
+/* ----- Banana ----- */
+.fruit-banana {
+  width: 22px;
+  height: 11px;
+  background: linear-gradient(135deg, #ffe082 0%, #ffca28 55%, #f9a825 100%);
+  border-radius: 50% 0 50% 0 / 100% 100% 100% 100%;
+  transform: rotate(-18deg);
+  box-shadow:
+    inset -2px -2px 3px rgba(180, 120, 0, 0.35),
+    inset 2px 2px 3px rgba(255, 255, 255, 0.5);
+  margin-bottom: 3px;
+}
